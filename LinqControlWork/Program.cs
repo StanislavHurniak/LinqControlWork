@@ -372,6 +372,7 @@ class Program
 
         Task1(doctors, appointments, "терапевт");
         Task2(patients, appointments, 1996);
+        Task3(doctors, appointments);
 
     }
 
@@ -424,6 +425,32 @@ class Program
     }
 
     // Завдання 3
+    static void Task3(List<Doctor> doctors,
+                  List<Appointment> appointments)
+    {
+        var result = doctors.GroupJoin(appointments,
+            d => d.Id,
+            a => a.DoctorId,
+            (d, g) => new
+            {
+                d.Name,
+                Sum = g.Sum(a => a.Cost),
+                Avg = g.Average(a => a.Cost),
+                Min = g.Min(a => a.Cost),
+                Max = g.Max(a => a.Cost)
+            });
+
+        Console.WriteLine("\nЗавдання 3");
+
+        foreach (var x in result)
+        {
+            Console.WriteLine($"{x.Name}: " +
+                $"Сума: {x.Sum}, " +
+                $"Середня: {x.Avg:F2}, " +
+                $"Мін: {x.Min}, " +
+                $"Макс: {x.Max}");
+        }
+    }
 
     // Завдання 4
 
