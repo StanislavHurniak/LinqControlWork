@@ -373,6 +373,7 @@ class Program
         Task1(doctors, appointments, "терапевт");
         Task2(patients, appointments, 1996);
         Task3(doctors, appointments);
+        Task4(doctors, patients);
 
     }
 
@@ -453,6 +454,28 @@ class Program
     }
 
     // Завдання 4
+    static void Task4(List<Doctor> doctors,
+                  List<Patient> patients)
+    {
+        var result = doctors.Select(d => d.Name)
+            .Concat(patients.Select(p => p.Name))
+            .Select(name => new
+            {
+                Name = name,
+                Parts = name.Split(new[] { ' ', '.' },
+                    StringSplitOptions.RemoveEmptyEntries)
+            })
+            .OrderBy(x => x.Parts.ElementAtOrDefault(0))
+            .ThenBy(x => x.Parts.ElementAtOrDefault(1))
+            .ThenBy(x => x.Parts.ElementAtOrDefault(2));
+
+        Console.WriteLine("\nЗавдання 4");
+
+        foreach (var x in result)
+        {
+            Console.WriteLine(x.Name);
+        }
+    }
 
     // Завдання 5
 
