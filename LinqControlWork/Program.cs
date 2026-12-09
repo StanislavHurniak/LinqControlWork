@@ -374,6 +374,7 @@ class Program
         Task2(patients, appointments, 1996);
         Task3(doctors, appointments);
         Task4(doctors, patients);
+        Task5(patients, appointments);
 
     }
 
@@ -478,6 +479,29 @@ class Program
     }
 
     // Завдання 5
+    static void Task5(List<Patient> patients,
+                  List<Appointment> appointments)
+    {
+        var result = patients.GroupJoin(appointments,
+            p => p.Id,
+            a => a.PatientId,
+            (p, g) => new
+            {
+                p.Id,
+                p.Name,
+                First = g.Min(a => (DateTime?)a.AppointmentDate),
+                Last = g.Max(a => (DateTime?)a.AppointmentDate)
+            });
+
+        Console.WriteLine("\nЗавдання 5");
+
+        foreach (var x in result)
+        {
+            Console.WriteLine($"{x.Id}. {x.Name}: " +
+                $"Перший: {x.First?.ToString("dd.MM.yyyy") ?? "Немає"}, " +
+                $"Останній: {x.Last?.ToString("dd.MM.yyyy") ?? "Немає"}");
+        }
+    }
 
     // Завдання 6
 
