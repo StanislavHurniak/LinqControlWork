@@ -371,6 +371,7 @@ class Program
         Console.WriteLine("appointments: " + appointments.Count);
 
         Task1(doctors, appointments, "терапевт");
+        Task2(patients, appointments, 1996);
 
     }
 
@@ -403,6 +404,24 @@ class Program
         }
     }
     // Завдання 2
+    static void Task2(List<Patient> patients,
+                  List<Appointment> appointments,
+                  int year)
+    {
+        var result = patients
+            .Where(p => p.BirthYear > year)
+            .ToDictionary(
+                p => p.Id,
+                p => appointments.Count(a => a.PatientId == p.Id)
+            );
+
+        Console.WriteLine("\nЗавдання 2");
+
+        foreach (var x in result)
+        {
+            Console.WriteLine($"ID: {x.Key}, Візитів: {x.Value}");
+        }
+    }
 
     // Завдання 3
 
