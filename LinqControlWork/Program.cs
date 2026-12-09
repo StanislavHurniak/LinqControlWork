@@ -249,8 +249,6 @@ class Program
             });
         Console.WriteLine("loans: " + loans.Count);
 
-        // Приклад перевірки LINQ; на КР викликай тут свої функції.
-        LibraryExample(books, 300m);
     }
 
     // Інтернет-магазин
@@ -298,8 +296,6 @@ class Program
             });
         Console.WriteLine("order_items: " + orderItems.Count);
 
-        // Приклад перевірки LINQ; на КР викликай тут свої функції.
-        ShopExample(products, 100m);
     }
 
     // Університет
@@ -337,8 +333,6 @@ class Program
             });
         Console.WriteLine("enrollments: " + enrollments.Count);
 
-        // Приклад перевірки LINQ; на КР викликай тут свої функції.
-        UniversityExample(students, "КН-21");
     }
 
     // Поліклініка
@@ -376,45 +370,49 @@ class Program
             });
         Console.WriteLine("appointments: " + appointments.Count);
 
-        // Приклад перевірки LINQ; на КР викликай тут свої функції.
-        ClinicExample(doctors, "Терапевт");
+        Task1(doctors, appointments, "терапевт");
+
     }
 
-    // 4. LINQ-запити. Тут додавай власні функції на контрольній.
+    // 4. LINQ-запити контрольної роботи.
 
-    // Бібліотека: один демонстраційний запит з параметром.
-    static void LibraryExample(List<Book> books, decimal minPrice)
+    // Завдання 1
+    static void Task1(List<Doctor> doctors,
+                  List<Appointment> appointments,
+                  string specialty)
     {
-        var result = books.Where(b => b.Price >= minPrice);
-        Console.WriteLine("Приклад LINQ:");
-        foreach (var b in result)
-            Console.WriteLine(b.Title);
-    }
+        var result = doctors
+            .Where(d => d.Specialty == specialty)
+            .GroupJoin(appointments,
+                d => d.Id,
+                a => a.DoctorId,
+                (d, g) => new
+                {
+                    d.Name,
+                    Count = g.Select(a => a.PatientId)
+                             .Distinct().Count()
+                })
+            .OrderByDescending(x => x.Count)
+            .ThenBy(x => x.Name);
 
-    // Інтернет-магазин: один демонстраційний запит з параметром.
-    static void ShopExample(List<Product> products, decimal minPrice)
-    {
-        var result = products.Where(p => p.Price >= minPrice);
-        Console.WriteLine("Приклад LINQ:");
-        foreach (var p in result)
-            Console.WriteLine(p.Name);
-    }
+        Console.WriteLine("\nЗавдання 1");
 
-    // Університет: один демонстраційний запит з параметром.
-    static void UniversityExample(List<Student> students, string groupName)
-    {
-        var result = students.Where(s => s.GroupName == groupName);
-        Console.WriteLine("Приклад LINQ:");
-        foreach (var s in result)
-            Console.WriteLine(s.Name);
+        foreach (var x in result)
+        {
+            Console.WriteLine($"{x.Name}: {x.Count}");
+        }
     }
+    // Завдання 2
 
-    // Поліклініка: один демонстраційний запит з параметром.
-    static void ClinicExample(List<Doctor> doctors, string specialty)
-    {
-        var result = doctors.Where(d => d.Specialty == specialty);
-        Console.WriteLine("Приклад LINQ:");
-        foreach (var d in result)
-            Console.WriteLine(d.Name);
-    }
+    // Завдання 3
+
+    // Завдання 4
+
+    // Завдання 5
+
+    // Завдання 6
+
+    // Завдання 7
+
+    // Завдання 8
 }
