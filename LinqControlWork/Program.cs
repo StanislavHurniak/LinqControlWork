@@ -375,6 +375,7 @@ class Program
         Task3(doctors, appointments);
         Task4(doctors, patients);
         Task5(patients, appointments);
+        Task6(appointments);
 
     }
 
@@ -504,6 +505,31 @@ class Program
     }
 
     // Завдання 6
+    static void Task6(List<Appointment> appointments)
+    {
+        var result = appointments
+            .GroupBy(a => new
+            {
+                a.AppointmentDate.Year,
+                a.AppointmentDate.Month
+            })
+            .Select(g => new
+            {
+                Year = g.Key.Year,
+                Month = g.Key.Month,
+                Count = g.Count(),
+                Total = g.Sum(a => a.Cost)
+            })
+            .OrderByDescending(x => x.Total);
+
+        Console.WriteLine("\nЗавдання 6");
+
+        foreach (var x in result)
+        {
+            Console.WriteLine($"{x.Month:D2}.{x.Year}: " +
+                $"Прийомів: {x.Count}, Сума: {x.Total} грн");
+        }
+    }
 
     // Завдання 7
 
